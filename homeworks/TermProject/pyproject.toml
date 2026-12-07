@@ -1,0 +1,23 @@
+[project]
+name = "termproject"
+version = "0.1.0"
+description = "Term project: SOC log-triage agent with custom MCP client, three MCP servers and Agent Skills"
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.29.0",
+    "langchain>=1.5.2",
+    "langchain-google-genai>=4.5.4",
+    "langgraph>=1.2.25",
+    "mcp[cli]>=1.29,<2",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: reaches public threat-intel APIs"]

@@ -1,0 +1,22 @@
+# SOC triage agent -- proposed nftables blocklist (3 entries)
+# Generated: 2026-12-07T09:43:04   Expires after: 7 days
+# Reason: Web attacks: SQLi data dump, Log4Shell exploit, and .env secret leak
+# REVIEW BEFORE APPLYING. This file was NOT executed by the agent.
+# Apply:  sudo nft -f THIS_FILE      Undo: sudo nft delete table inet soc_blocklist
+
+table inet soc_blocklist
+delete table inet soc_blocklist
+table inet soc_blocklist {
+    set attackers_v4 {
+        type ipv4_addr; flags interval, timeout;
+        elements = { 101.96.193.145 timeout 7d, 35.210.89.32 timeout 7d, 185.220.101.1 timeout 7d }
+    }
+    set attackers_v6 {
+        type ipv6_addr; flags interval, timeout;
+    }
+    chain input {
+        type filter hook input priority -10; policy accept;
+        ip saddr @attackers_v4 counter drop
+        ip6 saddr @attackers_v6 counter drop
+    }
+}

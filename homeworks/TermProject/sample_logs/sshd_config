@@ -1,0 +1,17 @@
+# sshd_config for webprod-01 (sample, deliberately weak)
+Include /etc/ssh/sshd_config.d/*.conf
+Port 22
+PermitRootLogin yes
+MaxAuthTries 10
+PubkeyAuthentication yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+UsePAM yes
+X11Forwarding yes
+PrintMotd no
+LogLevel INFO
+Ciphers aes128-ctr,aes256-ctr,aes128-cbc,3des-cbc
+KexAlgorithms curve25519-sha256,diffie-hellman-group1-sha1
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

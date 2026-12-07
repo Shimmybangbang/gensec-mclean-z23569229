@@ -1,0 +1,12 @@
+# Generated at run time
+output/
+.cache/
+.env
+
+# Re-include files the repository-root .gitignore excludes
+!pyproject.toml
+!uv.lock
+!sample_logs/*.log
+
+# Office lock files
+.~lock.*
